@@ -1,0 +1,82 @@
+<form [formGroup]="form" novalidate class="space-y-5">
+  <div>
+    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Informações Residenciais</h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      Digite o CEP para preenchimento automático dos campos
+    </p>
+  </div>
+
+  <div>
+    <label for="cep" class="input-label">CEP</label>
+    <div class="input-base max-w-xs" [class.invalid]="form.controls['cep'].invalid && form.controls['cep'].touched">
+      <span class="text-brand-500">
+        @if (loading()) {
+          <app-icon name="loader" />
+        } @else {
+          <app-icon name="search" />
+        }
+      </span>
+      <input
+        id="cep"
+        type="text"
+        formControlName="cep"
+        appMask="cep"
+        placeholder="00000-000"
+        inputmode="numeric"
+        autocomplete="postal-code"
+      />
+    </div>
+    <p class="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+      <app-icon name="search" [size]="12" />
+      <span>Busca automática ao preencher</span>
+    </p>
+    @if (errorMessage()) {
+      <p class="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400" role="alert">
+        <app-icon name="alert-circle" [size]="14" />
+        <span>{{ errorMessage() }}</span>
+      </p>
+    }
+    <app-form-field-error [control]="form.controls['cep']" [messages]="{ pattern: 'CEP no formato 00000-000.' }" />
+  </div>
+
+  <div>
+    <label for="endereco" class="input-label">Endereço</label>
+    <div class="input-base" [class.invalid]="form.controls['endereco'].invalid && form.controls['endereco'].touched">
+      <span class="text-slate-400"><app-icon name="home" /></span>
+      <input id="endereco" type="text" formControlName="endereco" placeholder="Rua das Flores, 123" autocomplete="street-address" />
+    </div>
+    <app-form-field-error [control]="form.controls['endereco']" />
+  </div>
+
+  <div>
+    <label for="bairro" class="input-label">Bairro</label>
+    <div class="input-base" [class.invalid]="form.controls['bairro'].invalid && form.controls['bairro'].touched">
+      <span class="text-slate-400"><app-icon name="map-pin" /></span>
+      <input id="bairro" type="text" formControlName="bairro" placeholder="Centro" />
+    </div>
+    <app-form-field-error [control]="form.controls['bairro']" />
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-[1fr_180px]">
+    <div>
+      <label for="cidade" class="input-label">Cidade</label>
+      <div class="input-base" [class.invalid]="form.controls['cidade'].invalid && form.controls['cidade'].touched">
+        <span class="text-slate-400"><app-icon name="building" /></span>
+        <input id="cidade" type="text" formControlName="cidade" placeholder="São Paulo" autocomplete="address-level2" />
+      </div>
+      <app-form-field-error [control]="form.controls['cidade']" />
+    </div>
+    <div>
+      <label for="estado" class="input-label">Estado</label>
+      <div class="input-base" [class.invalid]="form.controls['estado'].invalid && form.controls['estado'].touched">
+        <select id="estado" formControlName="estado" autocomplete="address-level1">
+          <option value="">UF</option>
+          @for (uf of estados; track uf.uf) {
+            <option [value]="uf.uf">{{ uf.uf }} - {{ uf.nome }}</option>
+          }
+        </select>
+      </div>
+      <app-form-field-error [control]="form.controls['estado']" />
+    </div>
+  </div>
+</form>

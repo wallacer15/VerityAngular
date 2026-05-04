@@ -1,0 +1,93 @@
+<form [formGroup]="form" novalidate class="space-y-5">
+  <div>
+    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Dados Pessoais</h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      Preencha suas informações pessoais para começar
+    </p>
+  </div>
+
+  <div>
+    <label for="nome" class="input-label">Nome Completo</label>
+    <div class="input-base" [class.invalid]="form.controls['nome'].invalid && form.controls['nome'].touched">
+      <span class="text-slate-400"><app-icon name="user" /></span>
+      <input
+        id="nome"
+        type="text"
+        formControlName="nome"
+        placeholder="João da Silva"
+        autocomplete="name"
+        [attr.aria-invalid]="form.controls['nome'].invalid"
+      />
+    </div>
+    <app-form-field-error [control]="form.controls['nome']" />
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div>
+      <label for="dataNascimento" class="input-label">Data de Nascimento</label>
+      <div class="input-base" [class.invalid]="form.controls['dataNascimento'].invalid && form.controls['dataNascimento'].touched">
+        <span class="text-slate-400"><app-icon name="calendar" /></span>
+        <input
+          id="dataNascimento"
+          type="text"
+          formControlName="dataNascimento"
+          appMask="data"
+          placeholder="DD/MM/AAAA"
+          inputmode="numeric"
+          autocomplete="bday"
+        />
+      </div>
+      <app-form-field-error [control]="form.controls['dataNascimento']" />
+    </div>
+
+    <div>
+      <label for="cpf" class="input-label">CPF</label>
+      <div class="input-base" [class.invalid]="form.controls['cpf'].invalid && form.controls['cpf'].touched">
+        <span class="text-slate-400"><app-icon name="credit-card" /></span>
+        <input
+          id="cpf"
+          type="text"
+          formControlName="cpf"
+          appMask="cpf"
+          placeholder="000.000.000-00"
+          inputmode="numeric"
+        />
+      </div>
+      <app-form-field-error [control]="form.controls['cpf']" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div>
+      <label for="telefone" class="input-label">Telefone</label>
+      <div class="input-base" [class.invalid]="form.controls['telefone'].invalid && form.controls['telefone'].touched">
+        <span class="text-slate-400"><app-icon name="phone" /></span>
+        <input
+          id="telefone"
+          type="tel"
+          formControlName="telefone"
+          appMask="telefone"
+          placeholder="(00) 00000-0000"
+          inputmode="numeric"
+          autocomplete="tel"
+        />
+      </div>
+      <app-form-field-error [control]="form.controls['telefone']" />
+    </div>
+
+    <div>
+      <label for="email" class="input-label">Email</label>
+      <div class="input-base" [class.invalid]="form.controls['email'].invalid && form.controls['email'].touched">
+        <span class="text-slate-400"><app-icon name="mail" /></span>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemplo@email.com"
+          autocomplete="email"
+        />
+      </div>
+      <app-form-field-error [control]="form.controls['email']" />
+    </div>
+  </div>
+</form>

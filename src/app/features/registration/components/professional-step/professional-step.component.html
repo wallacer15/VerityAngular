@@ -1,0 +1,58 @@
+<form [formGroup]="form" novalidate class="space-y-5">
+  <div>
+    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Informações Profissionais</h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      Conte-nos sobre sua trajetória profissional
+    </p>
+  </div>
+
+  <div>
+    <label for="empresa" class="input-label">Empresa</label>
+    <div class="input-base" [class.invalid]="form.controls['empresa'].invalid && form.controls['empresa'].touched">
+      <span class="text-slate-400"><app-icon name="building" /></span>
+      <input id="empresa" type="text" formControlName="empresa" placeholder="Nome da empresa" autocomplete="organization" />
+    </div>
+    <app-form-field-error [control]="form.controls['empresa']" />
+  </div>
+
+  <div>
+    <label for="profissao" class="input-label">Profissão</label>
+    <div class="input-base" [class.invalid]="form.controls['profissao'].invalid && form.controls['profissao'].touched">
+      <span class="text-slate-400"><app-icon name="briefcase" /></span>
+      <select id="profissao" formControlName="profissao">
+        <option value="">
+          {{ loadingProfessions() ? 'Carregando...' : 'Selecione sua profissão' }}
+        </option>
+        @for (p of professions(); track p.id) {
+          <option [value]="p.name">{{ p.name }}</option>
+        }
+      </select>
+    </div>
+    <p class="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+      @if (loadingProfessions()) {
+        <app-icon name="loader" [size]="12" />
+      }
+      <span>Carregado de serviço mockado</span>
+    </p>
+    <app-form-field-error [control]="form.controls['profissao']" />
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div>
+      <label for="salario" class="input-label">Salário</label>
+      <div class="input-base" [class.invalid]="form.controls['salario'].invalid && form.controls['salario'].touched">
+        <span class="text-slate-400"><app-icon name="dollar" /></span>
+        <input id="salario" type="text" formControlName="salario" appMask="moeda" placeholder="R$ 0,00" inputmode="numeric" />
+      </div>
+      <app-form-field-error [control]="form.controls['salario']" [messages]="{ min: 'Salário deve ser maior que zero.' }" />
+    </div>
+    <div>
+      <label for="tempoEmpresa" class="input-label">Tempo de Empresa</label>
+      <div class="input-base" [class.invalid]="form.controls['tempoEmpresa'].invalid && form.controls['tempoEmpresa'].touched">
+        <span class="text-slate-400"><app-icon name="clock" /></span>
+        <input id="tempoEmpresa" type="text" formControlName="tempoEmpresa" placeholder="Ex: 2 anos e 6 meses" />
+      </div>
+      <app-form-field-error [control]="form.controls['tempoEmpresa']" />
+    </div>
+  </div>
+</form>

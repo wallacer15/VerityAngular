@@ -1,0 +1,39 @@
+<div class="space-y-6">
+  <div class="flex items-start gap-3">
+    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400">
+      <app-icon name="circle-check" [size]="20" />
+    </span>
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Resumo do Cadastro</h2>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        Revise seus dados antes de finalizar e exportar
+      </p>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    @for (section of sections(); track section.title) {
+      <section class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+        <header class="flex items-center gap-2 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
+          <span class="text-brand-500"><app-icon [name]="section.icon" /></span>
+          <span>{{ section.title }}</span>
+        </header>
+        <dl class="divide-y divide-slate-100 dark:divide-slate-800">
+          @for (row of section.rows; track row.label) {
+            <div class="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+              <dt class="text-slate-500 dark:text-slate-400">{{ row.label }}</dt>
+              <dd class="text-right font-medium text-slate-900 dark:text-slate-100">
+                {{ row.value || '—' }}
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+  </div>
+
+  <button type="button" class="btn-primary" (click)="exportPdf()">
+    <app-icon name="download" />
+    <span>Exportar para PDF</span>
+  </button>
+</div>
